@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paisagem Animada - Canvas</title>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f3f4f6;
+    }
+    canvas {
+      display: block;
+      width: 300px;
+      height: 200px;
+      transform: rotate(-2deg);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="paisagem" width="300" height="200"></canvas>
+  <script>
+    const canvas = document.getElementById('paisagem');
+    const ctx = canvas.getContext('2d');
+
+    let solX = 50;
+    let direcao = 1;
+
+    function desenharCena() {
+      // Céu (gradiente azul -> verde-claro)
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, '#8ad3f7');
+      grad.addColorStop(1, '#b8f5c9');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Sol (movendo-se no eixo X)
+      ctx.beginPath();
+      ctx.arc(solX, 40, 20, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFD700';
+      ctx.fill();
+
+      // Colina
+      ctx.beginPath();
+      ctx.moveTo(0, 120);
+      ctx.quadraticCurveTo(150, 80, 300, 120);
+      ctx.lineTo(300, 200);
+      ctx.lineTo(0, 200);
+      ctx.closePath();
+      ctx.fillStyle = '#228B22';
+      ctx.fill();
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      desenharCena();
+
+      // Movimento suave do sol
+      solX += 1.5 * direcao;
+      if (solX > 280 || solX < 20) {
+        direcao *= -1;
+      }
+
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  </script>
+</body>
+</html>
